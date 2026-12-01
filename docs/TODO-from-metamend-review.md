@@ -129,6 +129,34 @@ categorical outputs stay inside the declared domain. Sending a typed candidate
 would exercise machinery that currently nothing reaches. Worth doing when the
 directed-relation and qualifier slots land upstream, not before.
 
+**Run on 1 December 2026, so this is measured rather than claimed.** Each of the
+four checks was given a proposal that satisfies it and one that does not. All
+four refused what they should:
+
+```
+a declared, compatible source conversion     accepted
+the same target, no conversion declared      REFUSED
+   target units require a declared compatible source conversion
+an interval carrying the target's unit       accepted
+an interval in months, target in years       REFUSED
+   interval output unit conflicts with the target unit
+a numeric target given a word                REFUSED
+   target numeric datatype was not produced
+a categorical output inside the domain       accepted
+a categorical output outside it              REFUSED
+   output is outside the declared categorical domain
+```
+
+Then the same out-of-domain output sent to the unconstrained string target this
+package currently proposes: **accepted**. With no datatype, unit or domain on the
+target, all four checks are vacuous.
+
+That connects this item to item 1 more tightly than I first saw. The padding and
+the untyped target are the same thing twice: a proposal that declares less than
+the proposer knows, so the check that would catch an error has nothing to check
+against. If you take option 5 for item 1, the typed target is the natural second
+step, and neither needs anything new on the MetaMend side.
+
 ---
 
 ## Not asking for anything here
