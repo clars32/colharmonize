@@ -71,7 +71,30 @@ presented as a decision; today that claim stops at this boundary.
    That is a review-surface change rather than a contract change, so it is the
    cheapest of the four and does not need agreement from the MetaMend side.
 
-(2) is closest to the property as stated; (4) is cheapest and needs nothing from
+5. **Use the slot that already exists.** Added 1 December 2026 by the second
+   reviewer, who ran this end to end rather than reasoning about it: it sent the
+   omitted-`equivocal` example through this package's own bridge into a
+   disposable MetaMend project. The unpadded proposal was refused by name; the
+   padded one was saved as valid and pending review, and reopening the project
+   showed the identity mapping with **no record that the bridge had added it**.
+   So the gap is at the stored proposal, before any human sees it.
+
+   Then the useful part: `propose_provider` already takes `workflow_provenance`,
+   a free-form dict. The reviewer submitted the padded map with the undecided
+   code recorded there, and MetaMend preserved it across a reopen; a caller can
+   still select a proposal carrying it. Verified independently here — the field
+   is stored on the proposal **and enters its content hash**, so it cannot be
+   dropped without changing the proposal's identity.
+
+   That makes this the cheapest real fix: no contract change, no new field, and
+   it survives the round trip. The annotation alone only *shows* an unresolved
+   code; refusing to select on it would be a separate rule, and the reviewer's
+   stated preference is to show the decided-against-sent difference on the
+   proposal and reserve any claim of complete reviewed coverage for cases where
+   those differences have been resolved.
+
+(5) is the one I would do: an existing slot, verified to survive, no contract
+change. (2) is closest to the property as stated; (4) needs nothing from
 anyone else; (1) is least disruptive to the
 existing task files. Your call — you know the annotate and reconcile prompts
 better than I do, and whether asking a model for explicit identities would cost
