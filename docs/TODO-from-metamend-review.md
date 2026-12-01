@@ -54,7 +54,25 @@ presented as a decision; today that claim stops at this boundary.
 3. Send only the decided mappings and let a reviewer resolve the remainder,
    which turns the refusal into a work queue rather than an error.
 
-(2) is closest to the property as stated; (1) is least disruptive to the
+4. **Diagnose rather than redesign.** Added 1 December 2026, after building
+   `colspec.transformation_comparison`. You do not have to change the proposal
+   shape at all: keep the decided-only mapping alongside the one you send, and
+   compare them. The comparison names exactly the manufactured entries.
+
+   Run against the four codes in the example above:
+
+   ```
+   The two rules agree on 1 of 4 compared values and differ on 3.
+     'DS': the first rule does not cover it; the second gives 'DS'.
+     'Healthy control': the first rule does not cover it; the second gives 'Healthy control'.
+     'trisomy 21 chr': the first rule does not cover it; the second gives 'trisomy 21 chr'.
+   ```
+
+   That is a review-surface change rather than a contract change, so it is the
+   cheapest of the four and does not need agreement from the MetaMend side.
+
+(2) is closest to the property as stated; (4) is cheapest and needs nothing from
+anyone else; (1) is least disruptive to the
 existing task files. Your call — you know the annotate and reconcile prompts
 better than I do, and whether asking a model for explicit identities would cost
 precision.
