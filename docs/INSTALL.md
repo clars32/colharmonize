@@ -80,7 +80,7 @@ already done, so it's safe to run again:
    GEOmend store beside it. Every identifier colharmonize produces is
    validated against this pinned copy, never a live service.
 2. **Installs the Claude Code plugin** from `clars32/colharmonize`, with the
-   `claude` command. The repository is private, so you need access to it.
+   `claude` command.
 3. **Lets Claude Code run colharmonize without asking.** It adds two rules to
    `permissions.allow` in `~/.claude/settings.json` and changes nothing else
    there: `Bash(colharmonize *)` for the commands, and

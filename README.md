@@ -1,7 +1,72 @@
 # colharmonize
 
-Harmonizes metadata columns across datasets so they can be pooled. For every
-(dataset, column), colharmonize decides two things:
+Public gene expression studies often record the same information under
+different column names, which makes their samples hard to combine.
+colharmonize works out which columns mean the same thing, links them to a
+standard ontology, and builds one table with a row for every sample.
+
+## Example
+
+Four rheumatoid arthritis studies from
+[GEO](https://www.ncbi.nlm.nih.gov/geo/), 105 samples in all, describe tissue
+and disease in different ways:
+
+| | What the studies wrote | In the combined table |
+|---|---|---|
+| **Disease status**, column names | `diagnosis`, `disease`, `clinical status` | one disease status column |
+| **Disease status**, healthy samples | "normal control" | "healthy control" |
+| **Tissue**, values | "synovial tissue", "synovial biopsies", "synovial membrane" | "synovium" |
+
+The original values are kept alongside the standardized ones, so every change
+can be checked. A run like this takes about 4 minutes to reach the review
+step, where a person accepts or edits the results.
+
+## Results
+
+Tested once on 16 studies set aside in advance (1,623 samples; breast cancer,
+inflammatory bowel disease, type 2 diabetes and sepsis):
+
+| Method | Precision | Recall | F1 |
+|---|---|---|---|
+| **colharmonize** | **100%** | **70.9%** | **83.0%** |
+| Matching identical column names | 99.0% | 36.9% | 53.8% |
+| MetaMend's built-in suggestions | 98.8% | 29.9% | 45.8% |
+
+It never combined columns that should have stayed apart, but it missed some
+that belonged together. Its main ontology term was right for 71.5% of columns,
+which is why a person reviews the results. Claude drafted the answer key and
+the author reviewed it; an independent check hasn't been done yet. See the
+[full results](eval/sealed/RESULTS.md), including what didn't work.
+
+## Quick start
+
+You need [uv](https://docs.astral.sh/uv/) and
+[Claude Code](https://code.claude.com/docs/en/setup), signed in.
+
+```bash
+uv tool install --python 3.13 git+https://github.com/clars32/colharmonize.git
+colharmonize setup
+```
+
+Then open Claude Code in an empty folder and list the studies to combine:
+
+```
+/colharmonize:harmonize GSE77298 GSE55457 GSE36700 GSE153015
+```
+
+See the [installation guide](docs/INSTALL.md) for requirements and details.
+
+## About
+
+Built by Carter Larsen in Dr. Stephen Piccolo's lab at Brigham Young
+University, using Claude Code. It reads studies with
+[MetaMend](https://pypi.org/project/metamend/), created by Preston Raab.
+
+---
+
+# Technical details
+
+For every (dataset, column), colharmonize decides two things:
 
 - **which harmonized variable the column belongs to.** Columns that can be
   stacked into one column of a pooled table without losing meaning share a
@@ -39,7 +104,7 @@ so stale or misfiled answers are refused.
 
 ## colharmonize and MetaMend are separate tools
 
-[MetaMend](https://github.com/prestonraab/MetaMend) prepares the data;
+[MetaMend](https://pypi.org/project/metamend/) prepares the data;
 colharmonize decides what the columns mean and which ones pool. Each must stay
 useful on its own.
 
@@ -80,12 +145,11 @@ colharmonize.
 | `eval/` | Sealed evaluation corpora, gold standards and how they were selected. Self-contained so it can move to `geomend-research`. |
 | `work/` | Run workspaces and scratch projects (git-ignored; a MetaMend project is ~1.5 GB) |
 
-## Setup
+## Development setup
 
-To use colharmonize on your own datasets, follow
-[docs/INSTALL.md](docs/INSTALL.md): install the command, pin the ontology,
-install the Claude Code plugin, and run `/colharmonize:harmonize`. The steps
-below set up this repository for development.
+To use colharmonize on your own datasets, follow the
+[installation guide](docs/INSTALL.md). These steps set up this repository for
+development.
 
 ```bash
 /opt/anaconda3/bin/conda create -p ./.venv --override-channels -c conda-forge python=3.13
