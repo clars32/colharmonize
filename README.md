@@ -62,6 +62,15 @@ Built by Carter Larsen in Dr. Stephen Piccolo's lab at Brigham Young
 University, using Claude Code. It reads studies with
 [MetaMend](https://pypi.org/project/metamend/), created by Preston Raab.
 
+## License
+
+The code is under the [MIT License](LICENSE). Mapping files (SSSOM) that this
+project publishes are under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Your own runs
+are yours to license: `colharmonize publish --license URL` records your choice,
+and without it the file says the license is unspecified. Data from GEO and the
+ontology keep their own terms.
+
 ---
 
 # Technical details

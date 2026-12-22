@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,6 +8,8 @@ version = "0.1.0.dev0"
 description = "Decide which metadata columns pool across datasets and what they mean in the ontology"
 readme = "README.md"
 requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Carter Larsen" }]
 dependencies = [
   # MetaMend (formerly GEOmend) prepares the data; colharmonize talks to it only

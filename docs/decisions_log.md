@@ -1232,3 +1232,13 @@ end), and no link to the review page, which didn't open either.
   and the target is still an unconstrained string (item 3).
 - **Existing projects:** proposals sent earlier keep their old form. Sending
   again adds new proposals beside them, because the id changes.
+
+### 15.22: MIT for the code, CC0 for our mapping files (owner, 2026-12-22)
+
+- **Code:** MIT, the same as MetaMend. The copyright line names Carter Larsen,
+  the Piccolo Lab and Brigham Young University.
+- **Mapping files this project publishes:** CC0 1.0. Pass
+  `--license https://creativecommons.org/publicdomain/zero/1.0/` to
+  `colharmonize publish`. This settles handoff A3.
+- **The tool's default stays "unspecified":** other people's results are
+  theirs to license.
