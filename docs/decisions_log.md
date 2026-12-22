@@ -1242,3 +1242,20 @@ end), and no link to the review page, which didn't open either.
   `colharmonize publish`. This settles handoff A3.
 - **The tool's default stays "unspecified":** other people's results are
   theirs to license.
+
+### 15.23: MetaMend review notes closed (2026-12-22)
+
+Preston Raab's notes of 2026-12-01 were in
+`docs/TODO-from-metamend-review.md`. The full text, with his test output, is
+in git history: `git show b7dc867:docs/TODO-from-metamend-review.md`.
+
+- **Item 1, undecided values sent as decisions:** fixed (15.21).
+- **Item 2, evidence switched off:** `USE_CONCEPTS` and `USE_UNITS` stay off,
+  as measured in 12.2. Revisit `USE_UNITS` if unit detection moves fully to
+  MetaMend and colharmonize only picks the target unit. It would then be a
+  question of duplication, not of measured benefit.
+- **Item 3, unconstrained string target:** still open, not urgent. MetaMend
+  checks unit conversions, interval units, numeric types and categorical
+  domains, but the write-back declares none of them, so those checks never
+  run. His suggested next step after 15.21 is to send a typed target, which
+  needs nothing new from MetaMend.
