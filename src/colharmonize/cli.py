@@ -463,6 +463,10 @@ def cmd_metamend_propose(args: argparse.Namespace) -> int:
     refused = report[report.action == "refused"]
     for r in refused.itertuples(index=False):
         print(f"REFUSED {r.study_id}/{r.column}: {r.reason}")
+    n_undecided = int((report.undecided_values != "[]").sum())
+    if n_undecided:
+        print(f"{n_undecided} column(s) have values with no recode, sent unchanged and marked undecided "
+              "(see undecided_values)")
     print(f"wrote {ws.root / 'published' / 'geomend_proposals.tsv'}")
     return 1 if len(refused) else 0
 

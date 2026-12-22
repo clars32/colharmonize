@@ -1212,3 +1212,23 @@ end), and no link to the review page, which didn't open either.
 - **Install:** pinned to `metamend==0.1.0`, the first release under the new
   name, published from the user's PyPI account. It also carries GEOmend's
   ArrayExpress intake and Preston Raab's assignment changes since 0.0.10.
+
+### 15.21: The write-back marks values nobody decided on (2026-12-22)
+
+- **Problem** (Preston Raab's MetaMend review, item 1): a proposal's recode
+  must cover every reported value, so 15.9 mapped values with no recode to
+  themselves. MetaMend stored those next to real decisions with nothing to
+  tell them apart, and its completeness check could not fail.
+- **Fix** (his option 5): each proposal with a recode lists those values in
+  `workflow_provenance.undecided_values`, which MetaMend 0.1.0 stores and
+  hashes into the proposal id. The rationale gives the count, and
+  `geomend_proposals.tsv` has an `undecided_values` column.
+- **What counts as decided:** any stated recode, including one that keeps the
+  value as it is. A column with no recodes sends a plain copy with no value
+  map, so nothing is listed.
+- **Also fixed:** the write-back matched recodes exactly, while the pooled
+  table ignores case and surrounding spaces. Both now use one lookup.
+- **Not changed:** `--select` still accepts proposals with undecided values,
+  and the target is still an unconstrained string (item 3).
+- **Existing projects:** proposals sent earlier keep their old form. Sending
+  again adds new proposals beside them, because the id changes.

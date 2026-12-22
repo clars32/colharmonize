@@ -136,12 +136,25 @@ def sssom(variables: pd.DataFrame, columns: pd.DataFrame, ontology, mapping_set_
     return "\n".join(lines) + "\n" + table.to_csv(sep="\t", index=False)
 
 
-def _recoder(recodes: object):
-    """A function raw value -> harmonized value from a column's [[from, to], ...] recodes."""
+def recode_lookup(recodes: object):
+    """A function raw value -> its recode from a column's [[from, to], ...] recodes, or None if it has none.
+
+    An exact match wins; otherwise case and surrounding spaces are ignored.
+    """
     pairs = json.loads(recodes) if isinstance(recodes, str) and recodes else (recodes or [])
     exact = {str(a): str(b) for a, b in pairs}
     loose = {str(a).strip().casefold(): str(b) for a, b in pairs}
-    return lambda v: exact.get(v, loose.get(str(v).strip().casefold(), v))
+    return lambda v: exact.get(v, loose.get(str(v).strip().casefold()))
+
+
+def _recoder(recodes: object):
+    """A function raw value -> harmonized value; a value with no recode is returned unchanged."""
+    lookup = recode_lookup(recodes)
+
+    def recode(v):
+        to = lookup(v)
+        return v if to is None else to
+    return recode
 
 
 def pool(values: pd.DataFrame, variables: pd.DataFrame, columns: pd.DataFrame,

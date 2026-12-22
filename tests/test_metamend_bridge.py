@@ -98,3 +98,20 @@ def test_provider_proposals_are_validated_and_never_selected(project, tmp_path):
     assert again["proposal_id"] == good["proposal_id"]
     assert ProjectClient.open(proj).summary().revision == revision   # idempotent
     assert gb.sample_values(proj).equals(before)                     # values untouched
+
+
+def test_undecided_values_survive_in_the_stored_proposal(project, tmp_path):
+    import shutil
+    from metamend.project import ProjectClient
+
+    proj = tmp_path / "project"
+    shutil.copytree(project, proj)
+    field_id, _ = gb.characteristic_fields(proj)[("GSE128621", "Sex")]
+    proposal = {"field_id": field_id, "variable_id": "colharmonize:T1", "label": "biological sex",
+                "definition": "test", "locator": "test", "rationale": "test",
+                "mappings": {"Male": "male", "Female": "Female"},
+                "workflow_provenance": {"undecided_values": ["Female"]}}
+    sent = gb.propose_mappings(proj, [proposal], provider_version="test")[0]
+    assert sent["valid"]
+    stored = ProjectClient.open(proj).transformations.providers()["proposals"]      # reopened from disk
+    assert [p["workflow_provenance"] for p in stored] == [{"undecided_values": ["Female"]}]

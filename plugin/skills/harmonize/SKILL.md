@@ -266,7 +266,9 @@ project:
 Each characteristic column of a variable that review didn't reject becomes a
 MetaMend provider proposal, with the variable's term and a complete value
 recode. MetaMend validates it against the actual values and keeps it pending
-its own review. Columns recovered by repair aren't MetaMend fields, so they
+its own review. Values with no recode are sent unchanged and listed as
+undecided, in the proposal and in the report's `undecided_values`; tell the
+user if there are any. Columns recovered by repair aren't MetaMend fields, so they
 aren't sent. The report lists every column and what happened to it. Add
 `--select` only if the user asks for the proposals to become the fields'
 current mappings. Even then they are not reviewer votes.

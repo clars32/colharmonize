@@ -361,8 +361,9 @@ def propose_mappings(project: str | Path, proposals: list[dict], *, provider_ver
 
     Each proposal dict has field_id, variable_id, label, definition,
     ontology_references, mappings (a complete value recode, or None to copy
-    values unchanged), locator and rationale. Every proposal is previewed
-    against the field's actual values first. One MetaMend would refuse is not
+    values unchanged), locator and rationale, and optionally workflow_provenance,
+    which MetaMend stores with the proposal and includes in its id. Every
+    proposal is previewed against the field's actual values first. One MetaMend would refuse is not
     sent, so the project never collects invalid proposals; its result has
     valid False and the preview's reason. The target is an unconstrained string
     variable: colharmonize decides pooling and meaning, not value domains.
@@ -385,7 +386,7 @@ def propose_mappings(project: str | Path, proposals: list[dict], *, provider_ver
         r = client.transformations.propose_provider(
             p["field_id"], variable, spec, expected_revision=client.summary().revision,
             provider="colharmonize", provider_version=provider_version, locator=p["locator"],
-            rationale=p["rationale"], select=select)
+            rationale=p["rationale"], workflow_provenance=p.get("workflow_provenance") or {}, select=select)
         results.append({"field_id": p["field_id"], "proposal_id": r["proposal_id"], "valid": r["valid"],
                         "selected": r["selected"], "failures": [json.dumps(f) for f in r["failures"]][:5]})
     return results

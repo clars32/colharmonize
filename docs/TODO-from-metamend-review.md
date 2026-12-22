@@ -11,6 +11,8 @@ Preston approved this file; he did not approve edits to the code.
 
 ## 1. The write-back pads undecided values, so the completeness check cannot fail
 
+**Status, 22 December 2026:** fixed with option 5; see decisions log 15.21.
+
 **Where:** `src/colharmonize/writeback.py`, `value_mapping`.
 
 ```python
